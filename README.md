@@ -25,12 +25,12 @@ yarn add @kiyotd/inview-active
 ```
 
 > **Note**
-> This package is an ES module. Load it with `import`. On Node.js 18, `require()` does not work.
+> This package is an ES module. Load it with `import`. `require()` works only on Node.js versions that can load ES modules with `require()` (20.19+ on 20.x, 22.12+ on 22.x, or 23+).
 
 ### Use from CDN
 
 ```html
-<script src="https://unpkg.com/@kiyotd/inview-active@1.2.5/dist/browser.min.js"></script>
+<script src="https://unpkg.com/@kiyotd/inview-active@1.3.0/dist/browser.min.js"></script>
 ```
 
 ## Usage Examples
@@ -92,7 +92,7 @@ new InviewActive({ selectors: ['.box'] });
 <div class="box2">7</div>
 <div class="box2">8</div>
 
-<script src="https://unpkg.com/@kiyotd/inview-active@1.2.5/dist/browser.min.js"></script>
+<script src="https://unpkg.com/@kiyotd/inview-active@1.3.0/dist/browser.min.js"></script>
 ```
 
 ### CSS Example
