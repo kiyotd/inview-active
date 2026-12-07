@@ -42,7 +42,7 @@
     "build:browser": "node esbuild/browser.mjs",
     "build:esm": "node esbuild/esm.mjs",
     "build:types": "tsc --declaration --emitDeclarationOnly --declarationDir './dist'",
-    "release": "npm run build && npm version patch && npm publish --tag latest && git push origin main && git push origin --tags"
+    "release": "npm run build && npm publish --tag latest && git push origin main && git push origin --tags"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
