@@ -1,4 +1,4 @@
-import { OptionsType } from "./types/OptionsType";
+import { OptionsType } from "./types/OptionsType.js";
 
 /**
  * Assigns a class to the specified element in response to scrolling.

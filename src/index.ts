@@ -1,4 +1,4 @@
-import { InviewActive } from "./InviewActive";
+import { InviewActive } from "./InviewActive.js";
 
 export { InviewActive };
 
