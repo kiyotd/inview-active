@@ -24,6 +24,9 @@ npm i @kiyotd/inview-active
 yarn add @kiyotd/inview-active
 ```
 
+> **Note**
+> This package is an ES module. Load it with `import`. On Node.js 18, `require()` does not work.
+
 ### Use from CDN
 
 ```html
@@ -52,6 +55,16 @@ new InviewActive({
 <div data-active-target>Selector using data attribute</div>
 <div data-active-target>Selector using data attribute</div>
 <div class="any-class-name">Selector using class name</div>
+```
+
+### Minimal Example
+
+Only `selectors` is required. The other options use their [default values](#options).
+
+```javascript
+import { InviewActive } from "@kiyotd/inview-active";
+
+new InviewActive({ selectors: ['.box'] });
 ```
 
 ### CDN Example
