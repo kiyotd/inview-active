@@ -21,7 +21,7 @@ export class InviewActive {
   private options: Required<OptionsType>;
 
   constructor(options: OptionsType) {
-    if (!options.selectors) throw new Error("targets is required.");
+    if (!Array.isArray(options?.selectors)) throw new Error("selectors is required (string[]).");
     this.options = {
       selectors: options.selectors,
       rootMargin: options.rootMargin || "0px 0px 0px 0px",

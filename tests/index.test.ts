@@ -10,3 +10,9 @@ test("selectors だけのオプションが型チェックを通る", () => {
   const options: ConstructorParameters<typeof InviewActive>[0] = { selectors: [".a"] };
   expect(options.selectors).toEqual([".a"]);
 });
+
+test("selectors が配列でなければ、オプション名の入ったエラーになる", () => {
+  for (const options of [undefined, {}, { selectors: ".box" }]) {
+    expect(() => new InviewActive(options as never)).toThrow("selectors is required");
+  }
+});
