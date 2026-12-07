@@ -41,7 +41,7 @@
     "build:browser": "node esbuild/browser.mjs",
     "build:esm": "node esbuild/esm.mjs",
     "build:types": "tsc --declaration --emitDeclarationOnly --declarationDir './dist'",
-    "publish": "npm run build && npm version patch && npm publish --tag latest && git push origin main && git push origin --tags"
+    "release": "npm run build && npm version patch && npm publish --tag latest && git push origin main && git push origin --tags"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -69,6 +69,6 @@
     "webpack-cli": "^7.0.2"
   },
   "volta": {
-    "node": "18.19.0"
+    "node": "22.19.0"
   }
 }
