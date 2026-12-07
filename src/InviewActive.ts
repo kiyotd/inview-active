@@ -18,16 +18,18 @@ import { OptionsType } from "./types/OptionsType";
  * </script>
  */
 export class InviewActive {
-  private options: OptionsType;
+  private options: Required<OptionsType>;
 
   constructor(options: OptionsType) {
-    this.options = options;
-    if (!this.options.selectors) throw new Error("targets is required.");
-    if (!this.options.rootMargin) this.options.rootMargin = "0px 0px 0px 0px";
-    if (!this.options.activeClassName) this.options.activeClassName = "active";
-    if (!this.options.inActive) this.options.inActive = false;
-    if (!this.options.inActiveClassName) this.options.inActiveClassName = "in-active";
-    if (!this.options.once) this.options.once = false;
+    if (!options.selectors) throw new Error("targets is required.");
+    this.options = {
+      selectors: options.selectors,
+      rootMargin: options.rootMargin || "0px 0px 0px 0px",
+      activeClassName: options.activeClassName || "active",
+      inActive: options.inActive || false,
+      inActiveClassName: options.inActiveClassName || "in-active",
+      once: options.once || false,
+    };
 
     this.init();
   }
@@ -45,7 +47,7 @@ export class InviewActive {
           } else {
             // 要素が領域から出た時
 
-            // once が false の場合、active クラスを外さない
+            // once が false の場合、active クラスを外す
             if (!this.options.once) {
               entry.target.classList.remove(this.options.activeClassName);
             }
